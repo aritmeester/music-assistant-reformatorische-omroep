@@ -53,6 +53,7 @@ class ReformatorischeOmroepProvider(MusicProvider):
             },
         )
         radio.metadata.description = station.description
+        radio.metadata.description_language = "en" if station.item_id == "6" else "nl"
         return radio
 
     async def get_radio(self, prov_radio_id: str) -> Radio:
@@ -77,7 +78,7 @@ class ReformatorischeOmroepProvider(MusicProvider):
             for station in STATIONS.values()
             if query
             in (
-                f"Reformatorische Omroep {station.name} "
+                f"Reformatorische Omroep {station.name} RO {station.item_id} "
                 f"{station.category} {station.description}"
             ).casefold()
         ]
