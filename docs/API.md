@@ -57,3 +57,7 @@ No public GraphQL developer documentation, rate limit or permission for third-pa
 Proposed client behavior for approved API access: identify the provider honestly; honor Retry-After, stop repeated requests on challenges/403, use bounded backoff on transient failures, share cached results, avoid idle playlist polling. Initial station TTL 60 minutes and active playlist TTL 5 minutes are proposals only. Never log cookies or authorization headers. Do not retry a challenge with alternate identities. Keep playback independent of metadata access. No automatic fallback to an undocumented metadata endpoint.
 
 Issue #2 remains open until supported access or an adequate public metadata alternative is established. Public stream fallback can be implemented and tested independently.
+
+## Live stream probe (2026-12-07)
+
+User tested all six published HTTPS M3U URLs: each returned HTTP 403 (response headers not captured; cause unconfirmed). Direct RO1 stream `http://ro1.reformatorischeomroep.nl:8003/live` returned HTTP 200 without credentials, Icecast 2.4.0-kh15, audio/mpeg, 192 kbps, stereo, 44100 Hz, icy-pub:1 and icy-metaint:16000 when requesting Icy-MetaData: 1. The five-second timeout was expected for continuous audio. This confirms interleaved metadata framing, not the contents or accuracy of StreamTitle. Next: capture a bounded sample and inspect metadata; compare with actual playback and GraphQL schedule. Other direct station endpoints and HTTPS support remain unverified. Prefer encrypted transport when available.
