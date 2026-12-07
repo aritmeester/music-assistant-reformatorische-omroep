@@ -26,7 +26,7 @@ STATIONS: Final = MappingProxyType(
                 "1",
                 "RO Radio 1",
                 "Algemeen",
-                "Muziek voor alle leeftijden en gepresenteerde programma's.",
+                "Muziek voor alle leeftijden en gepresenteerde programma's.",  # codespell:ignore alle
                 "http://ro1.reformatorischeomroep.nl:8003/live",
             ),
             Station(
