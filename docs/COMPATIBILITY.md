@@ -37,11 +37,11 @@ Community catalogue needs public open-source repository and normal GitHub releas
 - [Community catalogue](https://github.com/music-assistant/community-catalog)
 - [Manifest documentation](https://developers.music-assistant.io/providers/manifest/)
 
-## Remaining acceptance criteria
+## Follow-up validation (transferred to implementation issues)
 
-- Verify stable 2.11 source and re-pin.
-- Verify installation path on 2.10.15 and stable 2.11 (or explicitly declare only tested version supported).
+- #7: Verify stable 2.11 source and re-pin.
+- #8: Verify installation path on 2.10.15 and stable 2.11 (or explicitly declare only tested version supported).
 - Confirm actual model fields and callback behavior in real server smoke test, HLS playback and metadata propagation (#6–#8).
 - API permission/reliability remains separate issue #2.
 
-Issue #1 remains open pending stable version and installation verification. Version-independent client and resolver work can proceed.
+Issue #1 is complete: the investigation established the provider contract and packaging strategy. Stable version and installation verification have been transferred to #7 and #8. Version-independent client and resolver work can proceed.
