@@ -8,7 +8,7 @@ Standalone Music Assistant radio provider for Reformatorische Omroep. Initial re
 ## Components
 - Bundled catalogue: stable IDs, RO-prefixed names, descriptions, categories, published direct stream URLs, permitted artwork or neutral fallback.
 - Provider adapter: native Radio objects, browse, search and StreamDetails using the verified upstream contract.
-- Music Assistant native streaming pipeline: consumes Icecast audio and in-band ICY metadata. Verify title/artist interpretation and HA propagation (#6, #8); add minimal provider-specific handling only if a demonstrated gap exists.
+- Music Assistant native streaming pipeline: consumes Icecast audio and in-band ICY metadata. Verify title/artist interpretation and HA propagation (#6, #8); the provider now uses a native in-band handoff callback to correct the demonstrated title-first ordering issue (see METADATA.md).
 
 ## Decisions
 - No API polling, playlist cache, timezone resolver or HLS metadata delay calculations for v0.1.0.

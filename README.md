@@ -2,7 +2,7 @@
 
 Music Assistant provider for Reformatorische Omroep with live radio streaming and dynamic track metadata.
 
-**Status: early development. No installable release is available yet.**
+**Status: initial implementation merged; automated nightly validation passed. No catalog release is available yet.**
 
 The project aims to provide a bundled catalogue of the broadcaster's six radio stations, station artwork where permitted, native Icecast playback and live ICY metadata through native Music Assistant interfaces.
 
@@ -13,6 +13,10 @@ The project aims to provide a bundled catalogue of the broadcaster's six radio s
 - [Architecture and decisions](docs/ARCHITECTURE.md)
 - [Version-specific provider contract](docs/COMPATIBILITY.md)
 - [Observed API contract](docs/API.md)
+- [Installation and development testing](docs/INSTALLATION.md)
+- [Acceptance tests](docs/ACCEPTANCE.md)
+- [Metadata interpretation](docs/METADATA.md)
+- [Release and catalog admission](docs/RELEASE.md)
 - [Contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
 

@@ -19,3 +19,7 @@ Community distribution and HA automation migration (#9, #10). Optional GraphQL c
 
 ## Priority convention
 P0: prerequisite/blocker. P1: initial implementation and validation. P2: release/follow-up. P3: optional deferred enhancement. Track status through issue state, link commits/PRs to issues, close only when verified.
+
+## Admission and production testing order
+
+Complete isolated development playback, compatibility checks and distribution/access review before publishing the first catalog release. Admission requires a published release. Production catalog installation and HAOS acceptance therefore follow admission (#8), not precede it. See [installation](INSTALLATION.md), [acceptance plan](ACCEPTANCE.md) and [release gates](RELEASE.md).
