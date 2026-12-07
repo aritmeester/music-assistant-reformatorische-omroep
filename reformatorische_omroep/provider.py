@@ -2,11 +2,19 @@
 
 from __future__ import annotations
 
+import asyncio
+from pathlib import Path
 from typing import TYPE_CHECKING
 
-from music_assistant_models.enums import ContentType, MediaType, StreamType
+from music_assistant_models.enums import ContentType, ImageType, MediaType, StreamType
 from music_assistant_models.errors import MediaNotFoundError, UnplayableMediaError
-from music_assistant_models.media_items import AudioFormat, ProviderMapping, Radio, SearchResults
+from music_assistant_models.media_items import (
+    AudioFormat,
+    MediaItemImage,
+    ProviderMapping,
+    Radio,
+    SearchResults,
+)
 from music_assistant_models.streamdetails import StreamDetails, StreamMetadata
 
 from music_assistant.controllers.streams.constants import (
@@ -59,7 +67,26 @@ class ReformatorischeOmroepProvider(MusicProvider):
         )
         radio.metadata.description = station.description
         radio.metadata.description_language = "en" if station.item_id == "6" else "nl"
+        radio.metadata.add_image(
+            MediaItemImage(
+                provider=self.instance_id,
+                type=ImageType.THUMB,
+                path=f"artwork/ro{station.item_id}.svg",
+                remotely_accessible=False,
+            )
+        )
         return radio
+
+    def accepts_stored_image_path(self, path: str) -> bool:
+        """Accept only the six bundled artwork identifiers."""
+        return path in {f"artwork/ro{item_id}.svg" for item_id in STATIONS}
+
+    async def resolve_image(self, path: str) -> bytes | None:
+        """Resolve bundled artwork without accepting arbitrary filesystem paths."""
+        if not self.accepts_stored_image_path(path):
+            return None
+        image_path = Path(__file__).parent / path
+        return await asyncio.to_thread(image_path.read_bytes)
 
     async def get_radio(self, prov_radio_id: str) -> Radio:
         """Return a radio station by provider ID."""
