@@ -61,3 +61,7 @@ Issue #2 remains open until supported access or an adequate public metadata alte
 ## Live stream probe (2026-12-07)
 
 User tested all six published HTTPS M3U URLs: each returned HTTP 403 (response headers not captured; cause unconfirmed). Direct RO1 stream `http://ro1.reformatorischeomroep.nl:8003/live` returned HTTP 200 without credentials, Icecast 2.4.0-kh15, audio/mpeg, 192 kbps, stereo, 44100 Hz, icy-pub:1 and icy-metaint:16000 when requesting Icy-MetaData: 1. The five-second timeout was expected for continuous audio. This confirms interleaved metadata framing, not the contents or accuracy of StreamTitle. Next: capture a bounded sample and inspect metadata; compare with actual playback and GraphQL schedule. Other direct station endpoints and HTTPS support remain unverified. Prefer encrypted transport when available.
+
+### Native metadata payload confirmed
+
+RO1 captured StreamTitle contains actual title and artist, matching an earlier GraphQL playlist entry. Observed delimiter is two spaces, hyphen, two spaces; artist contains embedded apostrophes and title contains accented characters. Preserve apostrophes and Unicode; do not assume delimiter or encoding universal from one sample. Prefer native Icecast metadata for now-playing if all stations and MA propagation validate. GraphQL enrichment/catalogue remains optional and subject to supported access. Do not infer exact live timing from a short buffered capture. Test other stations and encrypted transport before release.
