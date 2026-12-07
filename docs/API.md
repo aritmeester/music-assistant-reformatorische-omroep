@@ -56,7 +56,7 @@ No public GraphQL developer documentation, rate limit or permission for third-pa
 
 Proposed client behavior for approved API access: identify the provider honestly; honor Retry-After, stop repeated requests on challenges/403, use bounded backoff on transient failures, share cached results, avoid idle playlist polling. Initial station TTL 60 minutes and active playlist TTL 5 minutes are proposals only. Never log cookies or authorization headers. Do not retry a challenge with alternate identities. Keep playback independent of metadata access. No automatic fallback to an undocumented metadata endpoint.
 
-Issue #2 remains open until supported access or an adequate public metadata alternative is established. Public stream fallback can be implemented and tested independently.
+Historical investigation: issue #2 sought supported API access or an adequate public metadata alternative. See final decision below.
 
 ## Live stream probe (2026-12-07)
 
@@ -69,3 +69,21 @@ RO1 captured StreamTitle contains actual title and artist, matching an earlier G
 ### Music Assistant playback confirmation
 
 User confirms the direct RO1 Icecast URL provides track information in the installed Music Assistant 2.10.15 environment. Native ICY is therefore the preferred now-playing mechanism for RO1. Separate title/artist attributes in Home Assistant, other stations, transport security and long-term stability have not yet been verified. GraphQL enrichment is no longer a prerequisite for RO1 current-track display.
+
+
+## Final source decision (2026-12-07)
+
+User confirms all six direct Icecast streams expose metadata after testing the following published URLs. RO1 also displays track information in Music Assistant 2.10.15. Raw logs for stations 2–6 were not provided; their codec, bitrate, precise payload formatting and HTTPS support remain unverified.
+
+| Station | Direct stream |
+|---|---|
+| 1 | http://ro1.reformatorischeomroep.nl:8003/live |
+| 2 | http://ro2.reformatorischeomroep.nl:8020/live |
+| 3 | http://ro3.reformatorischeomroep.nl:8072/live |
+| 4 | http://ro4.reformatorischeomroep.nl:8166/live |
+| 5 | http://ro5.reformatorischeomroep.nl:8150/live |
+| 6 | http://ro6.reformatorischeomroep.nl:8006/live |
+
+Source: [broadcaster FAQ](https://reformatorischeomroep.nl/faq) and user-reported tests.
+
+Decision: use bundled catalogue and native Icecast/ICY for v0.1.0. No GraphQL runtime dependency. Earlier API investigation and cache proposals above are retained for optional future enrichment (#3/#4), not current architecture. Supported GraphQL access is unresolved and must be established before implementing that enhancement. No broadcaster contact sent. Remaining native playback, metadata propagation and transport verification belong to #5–#8; distribution/artwork/access considerations to #9. Issue #2 investigation completed.
