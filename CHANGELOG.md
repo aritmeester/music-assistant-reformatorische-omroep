@@ -15,4 +15,8 @@ All notable changes will be documented here.
 - Adopt native Icecast/ICY and a bundled catalogue for the first release after user confirmation of metadata on all six stations (#2).
 - Defer GraphQL enrichment and schedule-based resolver (#3, #4).
 
-No installable provider or release exists yet.
+- Provider-scoped title-first ICY metadata correction and regression tests (#6).
+- Locked development dependencies and passing nightly CI (#7).
+- Installation, acceptance and catalog admission documentation (#8, #9).
+
+No catalog release exists yet; production validation remains pending.
