@@ -1,7 +1,7 @@
 """Exercise the provider loaded by the real Music Assistant test server."""
 
 import pytest
-from music_assistant_models.enums import MediaType, ProviderTier, StreamType
+from music_assistant_models.enums import ImageType, MediaType, ProviderTier, StreamType
 from music_assistant_models.errors import MediaNotFoundError, UnplayableMediaError
 
 from music_assistant.controllers.streams.constants import (
@@ -36,6 +36,15 @@ async def test_provider_contract(mass: MusicAssistant) -> None:
         radio = await provider.get_radio(item_id)
         assert radio.name == f"RO Radio {item_id}"
         assert radio.provider == provider.instance_id
+        image = radio.metadata.images[0]
+        assert image.type == ImageType.THUMB
+        assert image.provider == provider.instance_id
+        assert not image.remotely_accessible
+        assert provider.accepts_stored_image_path(image.path)
+        artwork = await provider.resolve_image(image.path)
+        assert isinstance(artwork, bytes)
+        assert artwork.startswith(b"<svg")
+        assert f"Radio {item_id}".encode() in artwork
         details = await provider.get_stream_details(item_id, MediaType.RADIO)
         assert details.path == f"http://ro{item_id}.reformatorischeomroep.nl:{port}/live"
         assert details.stream_type == StreamType.HTTP
@@ -56,6 +65,10 @@ async def test_provider_contract(mass: MusicAssistant) -> None:
         assert not details.stream_metadata.artist
         assert not details.can_seek
         assert not details.allow_seek
+
+    assert not provider.accepts_stored_image_path("../icon.svg")
+    assert await provider.resolve_image("../icon.svg") is None
+    assert await provider.resolve_image("artwork/ro7.svg") is None
 
     with pytest.raises(MediaNotFoundError):
         await provider.get_radio("unknown")
