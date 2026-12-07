@@ -3,6 +3,7 @@
 import pytest
 from music_assistant_models.enums import ImageType, MediaType, ProviderTier, StreamType
 from music_assistant_models.errors import MediaNotFoundError, UnplayableMediaError
+from music_assistant_models.media_items import Radio
 
 from music_assistant.controllers.streams.constants import (
     STREAMDETAILS_INBAND_TITLE_HANDOFF_KEY,
@@ -36,15 +37,7 @@ async def test_provider_contract(mass: MusicAssistant) -> None:
         radio = await provider.get_radio(item_id)
         assert radio.name == f"RO Radio {item_id}"
         assert radio.provider == provider.instance_id
-        image = radio.metadata.images[0]
-        assert image.type == ImageType.THUMB
-        assert image.provider == provider.instance_id
-        assert not image.remotely_accessible
-        assert provider.accepts_stored_image_path(image.path)
-        artwork = await provider.resolve_image(image.path)
-        assert isinstance(artwork, bytes)
-        assert artwork.startswith(b"<svg")
-        assert f"Radio {item_id}".encode() in artwork
+        await _assert_station_artwork(provider, radio, item_id)
         details = await provider.get_stream_details(item_id, MediaType.RADIO)
         assert details.path == f"http://ro{item_id}.reformatorischeomroep.nl:{port}/live"
         assert details.stream_type == StreamType.HTTP
@@ -76,3 +69,17 @@ async def test_provider_contract(mass: MusicAssistant) -> None:
         await provider.get_stream_details("unknown", MediaType.RADIO)
     with pytest.raises(UnplayableMediaError):
         await provider.get_stream_details("1", MediaType.TRACK)
+
+
+async def _assert_station_artwork(provider: MusicProvider, radio: Radio, item_id: str) -> None:
+    """Verify the station artwork mapping and bundled image."""
+    assert radio.metadata.images
+    image = radio.metadata.images[0]
+    assert image.type == ImageType.THUMB
+    assert image.provider == provider.instance_id
+    assert not image.remotely_accessible
+    assert provider.accepts_stored_image_path(image.path)
+    artwork = await provider.resolve_image(image.path)
+    assert isinstance(artwork, bytes)
+    assert artwork.startswith(b"<svg")
+    assert f"Radio {item_id}".encode() in artwork
