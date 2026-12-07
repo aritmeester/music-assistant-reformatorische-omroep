@@ -1,0 +1,16 @@
+{
+  "type": "music",
+  "domain": "reformatorische_omroep",
+  "stage": "alpha",
+  "name": "Reformatorische Omroep",
+  "description": "Listen to six Reformatorische Omroep radio stations with live track information.",
+  "codeowners": [
+    "@aritmeester"
+  ],
+  "provides": [
+    "radio"
+  ],
+  "requirements": [],
+  "documentation": "https://github.com/aritmeester/music-assistant-reformatorische-omroep#readme",
+  "multi_instance": false
+}
