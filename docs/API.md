@@ -65,3 +65,7 @@ User tested all six published HTTPS M3U URLs: each returned HTTP 403 (response h
 ### Native metadata payload confirmed
 
 RO1 captured StreamTitle contains actual title and artist, matching an earlier GraphQL playlist entry. Observed delimiter is two spaces, hyphen, two spaces; artist contains embedded apostrophes and title contains accented characters. Preserve apostrophes and Unicode; do not assume delimiter or encoding universal from one sample. Prefer native Icecast metadata for now-playing if all stations and MA propagation validate. GraphQL enrichment/catalogue remains optional and subject to supported access. Do not infer exact live timing from a short buffered capture. Test other stations and encrypted transport before release.
+
+### Music Assistant playback confirmation
+
+User confirms the direct RO1 Icecast URL provides track information in the installed Music Assistant 2.10.15 environment. Native ICY is therefore the preferred now-playing mechanism for RO1. Separate title/artist attributes in Home Assistant, other stations, transport security and long-term stability have not yet been verified. GraphQL enrichment is no longer a prerequisite for RO1 current-track display.
