@@ -11,13 +11,14 @@ The project aims to provide dynamic discovery of the broadcaster's radio station
 - [Development backlog](https://github.com/aritmeester/music-assistant-reformatorische-omroep/issues)
 - [Roadmap and release gates](docs/ROADMAP.md)
 - [Architecture and decisions](docs/ARCHITECTURE.md)
+- [Version-specific provider contract](docs/COMPATIBILITY.md)
 - [Observed API contract](docs/API.md)
 - [Contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
 
 ## Compatibility and support
 
-The initial target is provisionally Music Assistant 2.11, subject to upstream contract verification. Version 2.10.15 is the reference production environment, not a confirmed supported version.
+Static source inspection confirms the native radio metadata callback in 2.10.15 and the template-pinned 2.11 nightly. Development targets the official template pin; stable 2.11 and installation compatibility remain unverified. No supported runtime version is claimed yet.
 
 This is an independent community project, not an official broadcaster integration. Supported API access, artwork and distribution permissions, and live playback behavior remain to be verified before release.
 
