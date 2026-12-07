@@ -1,9 +1,12 @@
 """Exercise the provider loaded by the real Music Assistant test server."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import pytest
 from music_assistant_models.enums import ImageType, MediaType, ProviderTier, StreamType
 from music_assistant_models.errors import MediaNotFoundError, UnplayableMediaError
-from music_assistant_models.media_items import Radio
 
 from music_assistant.controllers.streams.constants import (
     STREAMDETAILS_INBAND_TITLE_HANDOFF_KEY,
@@ -11,6 +14,9 @@ from music_assistant.controllers.streams.constants import (
 )
 from music_assistant.mass import MusicAssistant
 from music_assistant.models.music_provider import MusicProvider
+
+if TYPE_CHECKING:
+    from music_assistant_models.media_items import Radio
 
 DOMAIN = "reformatorische_omroep"
 
