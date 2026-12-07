@@ -16,7 +16,7 @@ A standalone Music Assistant radio provider for Reformatorische Omroep. No Home 
 Station TTL 60 minutes; playlist TTL 5 minutes while needed; HTTP timeout 15 seconds; configurable HLS metadata delay initially zero. These are engineering proposals, not broadcaster guarantees. Use single-flight refresh and bounded exponential backoff. Metadata failure must not stop audio. Do not retain expired track metadata as if current.
 
 ## Compatibility
-Production reference: Music Assistant 2.10.15 on HAOS. Proposed initial target: stable 2.11, subject to verification of actual release and provider contracts (#1). Test Denon HEOS and Google Cast, including metadata propagation to HA (#8).
+Production reference: Music Assistant 2.10.15 on HAOS. Static inspection confirms the dynamic metadata contract in 2.10.15 and template-pinned 2.11 nightly. Develop against the template pin and preserve adapter compatibility where practical; stable release and installation compatibility are pending (#1). See [compatibility findings](COMPATIBILITY.md). Test Denon HEOS and Google Cast, including metadata propagation to HA (#8).
 
 ## Decisions and open questions
 - GitHub Issues are the canonical backlog.
