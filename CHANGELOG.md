@@ -9,6 +9,8 @@ All notable changes will be documented here.
 
 - Version-specific provider contract investigation and compatibility findings (#1).
 
+- Initial native radio provider: six bundled stations, search, browse and HTTP stream resolution with native ICY detection (#5). Runtime validation pending.
+
 ### Changed
 - Adopt native Icecast/ICY and a bundled catalogue for the first release after user confirmation of metadata on all six stations (#2).
 - Defer GraphQL enrichment and schedule-based resolver (#3, #4).
