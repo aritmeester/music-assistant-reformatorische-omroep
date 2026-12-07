@@ -45,3 +45,7 @@ Community catalogue needs public open-source repository and normal GitHub releas
 - API permission/reliability remains separate issue #2.
 
 Issue #1 is complete: the investigation established the provider contract and packaging strategy. Stable version and installation verification have been transferred to #7 and #8. Version-independent client and resolver work can proceed.
+
+## Subsequent architecture decision (#2)
+
+Native Icecast/ICY is the initial-release path after user confirmation of metadata on all six streams. The HLS callback investigation above remains relevant for future enrichment or a verified fallback, but no custom GraphQL metadata callback is planned by default. Validate native ICY parsing/propagation in #6 and actual installation/playback in #8.
