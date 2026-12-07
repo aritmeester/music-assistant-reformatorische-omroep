@@ -1,0 +1,47 @@
+"""Exercise the provider loaded by the real Music Assistant test server."""
+
+import pytest
+from music_assistant_models.enums import MediaType, ProviderTier, StreamType
+from music_assistant_models.errors import MediaNotFoundError, UnplayableMediaError
+
+from music_assistant.mass import MusicAssistant
+from music_assistant.models.music_provider import MusicProvider
+
+DOMAIN = "reformatorische_omroep"
+
+
+async def test_provider_contract(mass: MusicAssistant) -> None:
+    """Load, configure, browse, search and resolve all six stations offline."""
+    assert mass.get_provider_manifest(DOMAIN).tier == ProviderTier.COMMUNITY
+    step = await mass.config.setup_provider(DOMAIN)
+    assert step.result is not None
+    provider = mass.get_provider(step.result["instance_id"])
+    assert isinstance(provider, MusicProvider)
+
+    stations = await provider.browse(f"{provider.instance_id}://")
+    assert [station.item_id for station in stations] == ["1", "2", "3", "4", "5", "6"]
+
+    result = await provider.search("RO 2", [MediaType.RADIO])
+    assert [radio.item_id for radio in result.radio] == ["2"]
+    assert not (await provider.search("RO", [MediaType.TRACK])).radio
+    assert len((await provider.search("RO", [MediaType.RADIO], limit=2)).radio) == 2
+
+    ports = (8003, 8020, 8072, 8166, 8150, 8006)
+    for index, port in enumerate(ports, 1):
+        item_id = str(index)
+        radio = await provider.get_radio(item_id)
+        assert radio.name == f"RO Radio {item_id}"
+        assert radio.provider == provider.instance_id
+        details = await provider.get_stream_details(item_id, MediaType.RADIO)
+        assert details.path == f"http://ro{item_id}.reformatorischeomroep.nl:{port}/live"
+        assert details.stream_type == StreamType.HTTP
+        assert details.stream_metadata_update_callback is None
+        assert not details.can_seek
+        assert not details.allow_seek
+
+    with pytest.raises(MediaNotFoundError):
+        await provider.get_radio("unknown")
+    with pytest.raises(MediaNotFoundError):
+        await provider.get_stream_details("unknown", MediaType.RADIO)
+    with pytest.raises(UnplayableMediaError):
+        await provider.get_stream_details("1", MediaType.TRACK)
