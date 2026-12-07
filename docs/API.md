@@ -36,3 +36,24 @@ Initial curl request returned HTTP 403 with cf-mitigated: challenge. Subsequent 
 
 ## Fixtures
 Use minimal synthetic or appropriately sanitized representative samples; avoid committing complete broadcast schedules, private tokens, cookies, device identifiers or APK binaries. Validate missing and malformed fields, partial GraphQL errors and unknown station IDs.
+
+## Publicly documented playback alternative (issue #2)
+
+The broadcaster's [FAQ](https://reformatorischeomroep.nl/faq), inspected 2026-12-07, explicitly lists third-party internet radio links for all six channels:
+
+| Station | Published HTTPS playlist |
+|---|---|
+| 1 | https://radio1.reformatorischeomroep.nl/live.m3u |
+| 2 | https://radio2.reformatorischeomroep.nl/live.m3u |
+| 3 | https://radio3.reformatorischeomroep.nl/live.m3u |
+| 4 | https://radio4.reformatorischeomroep.nl/live.m3u |
+| 5 | https://radio5.reformatorischeomroep.nl/live.m3u |
+| 6 | https://radio6.reformatorischeomroep.nl/live.m3u |
+
+These are M3U playlist URLs, not necessarily HLS. Resolve and test the actual stream and inspect whether standard ICY now-playing metadata is available. Prefer native ICY metadata if it contains accurate title/artist, and use the published stream links as a playback fallback independent of GraphQL. Actual stream contents, reachability, codec and metadata are untested. The FAQ separately mentions passwords for channels 2–6 on the website; confirm access expectations and do not bypass authentication. Scope remains live radio, not on-demand subscriber content.
+
+No public GraphQL developer documentation, rate limit or permission for third-party automated access was located in the search. Successful HTTP 200 is not confirmation of supported use. Contact info@ro.nl (listed in FAQ) to ask for supported metadata access, client identification, polling limits, artwork use, and clarification of live channel access. No message sent yet.
+
+Proposed client behavior for approved API access: identify the provider honestly; honor Retry-After, stop repeated requests on challenges/403, use bounded backoff on transient failures, share cached results, avoid idle playlist polling. Initial station TTL 60 minutes and active playlist TTL 5 minutes are proposals only. Never log cookies or authorization headers. Do not retry a challenge with alternate identities. Keep playback independent of metadata access. No automatic fallback to an undocumented metadata endpoint.
+
+Issue #2 remains open until supported access or an adequate public metadata alternative is established. Public stream fallback can be implemented and tested independently.
