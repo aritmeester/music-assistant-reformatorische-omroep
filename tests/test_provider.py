@@ -4,6 +4,10 @@ import pytest
 from music_assistant_models.enums import MediaType, ProviderTier, StreamType
 from music_assistant_models.errors import MediaNotFoundError, UnplayableMediaError
 
+from music_assistant.controllers.streams.constants import (
+    STREAMDETAILS_INBAND_TITLE_HANDOFF_KEY,
+    STREAMDETAILS_INBAND_TITLE_KEY,
+)
 from music_assistant.mass import MusicAssistant
 from music_assistant.models.music_provider import MusicProvider
 
@@ -35,7 +39,21 @@ async def test_provider_contract(mass: MusicAssistant) -> None:
         details = await provider.get_stream_details(item_id, MediaType.RADIO)
         assert details.path == f"http://ro{item_id}.reformatorischeomroep.nl:{port}/live"
         assert details.stream_type == StreamType.HTTP
-        assert details.stream_metadata_update_callback is None
+        callback = details.stream_metadata_update_callback
+        assert callback is not None
+        assert details.data[STREAMDETAILS_INBAND_TITLE_HANDOFF_KEY]
+        details.data[STREAMDETAILS_INBAND_TITLE_KEY] = "Lied - Koor 'Voorbeeld'"
+        await callback(details, 0)
+        assert details.stream_metadata is not None
+        assert details.stream_metadata.title == "Lied"
+        assert details.stream_metadata.artist == "Koor 'Voorbeeld'"
+        previous = details.stream_metadata
+        await callback(details, 2)
+        assert details.stream_metadata is previous
+        details.data[STREAMDETAILS_INBAND_TITLE_KEY] = "Nieuws"
+        await callback(details, 4)
+        assert details.stream_metadata.title == "Nieuws"
+        assert not details.stream_metadata.artist
         assert not details.can_seek
         assert not details.allow_seek
 
