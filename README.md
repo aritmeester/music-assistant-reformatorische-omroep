@@ -4,7 +4,7 @@ Music Assistant provider for Reformatorische Omroep with live radio streaming an
 
 **Status: early development. No installable release is available yet.**
 
-The project aims to provide dynamic discovery of the broadcaster's radio stations, official station artwork, HLS playback and live title/artist information through native Music Assistant interfaces.
+The project aims to provide a bundled catalogue of the broadcaster's six radio stations, station artwork where permitted, native Icecast playback and live ICY metadata through native Music Assistant interfaces.
 
 ## Project resources
 
@@ -20,6 +20,6 @@ The project aims to provide dynamic discovery of the broadcaster's radio station
 
 Static source inspection confirms the native radio metadata callback in 2.10.15 and the template-pinned 2.11 nightly. Development targets the official template pin; stable 2.11 and installation compatibility remain unverified. No supported runtime version is claimed yet.
 
-This is an independent community project, not an official broadcaster integration. Supported API access, artwork and distribution permissions, and live playback behavior remain to be verified before release.
+This is an independent community project, not an official broadcaster integration. The initial release requires no GraphQL API access. All six direct streams have user-confirmed native metadata; provider installation, title/artist propagation, transport security, artwork and distribution permissions remain to be verified before release.
 
 See the backlog for current implementation status.
