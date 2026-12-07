@@ -1,31 +1,27 @@
 # Architecture
 
-Status: proposed, 2026-12-07. No provider implementation has been validated yet.
+Status: proposed implementation, revised 2026-12-07 following the successful native ICY metadata investigation (#2). No custom provider has been tested yet.
 
 ## Scope
-A standalone Music Assistant radio provider for Reformatorische Omroep. No Home Assistant-specific dependencies, core patches, separate database or browser automation.
+Standalone Music Assistant radio provider for Reformatorische Omroep. Initial release uses native Icecast playback and ICY metadata, with a bundled six-station catalogue. No GraphQL runtime dependency, separate database, Home Assistant-specific dependency, core patch or browser automation.
 
 ## Components
-- API client: asynchronous HTTP using the host session when supported; validate responses, timeouts, backoff and cancellation.
-- Station catalogue: dynamic discovery with stable station IDs, official artwork and exact HLS URLs.
-- Playlist cache: one shared snapshot for all stations; demand-driven refresh.
-- Metadata resolver: timezone-aware selection of current entries, handling overlaps and gaps.
-- Provider adapter: native radio objects, browsing/search and stream/metadata interfaces supported by the target MA version.
+- Bundled catalogue: stable IDs, RO-prefixed names, descriptions, categories, published direct stream URLs, permitted artwork or neutral fallback.
+- Provider adapter: native Radio objects, browse, search and StreamDetails using the verified upstream contract.
+- Music Assistant native streaming pipeline: consumes Icecast audio and in-band ICY metadata. Verify title/artist interpretation and HA propagation (#6, #8); add minimal provider-specific handling only if a demonstrated gap exists.
 
-## Proposed defaults
-Station TTL 60 minutes; playlist TTL 5 minutes while needed; HTTP timeout 15 seconds; configurable HLS metadata delay initially zero. These are engineering proposals, not broadcaster guarantees. Use single-flight refresh and bounded exponential backoff. Metadata failure must not stop audio. Do not retain expired track metadata as if current.
+## Decisions
+- No API polling, playlist cache, timezone resolver or HLS metadata delay calculations for v0.1.0.
+- Prefer HTTPS if verified; document HTTP transport limitations otherwise. Do not invent HTTPS URLs. HLS fallback only if independently verified and necessary.
+- Playback must not depend on metadata or artwork availability.
+- Preserve upstream station IDs as strings. Catalogue updates ship with provider releases.
+- GitHub Issues are the canonical backlog.
+- GraphQL dynamic catalogue, richer programme data, schedule-based metadata and their prior caching designs are deferred to #3/#4. See [API observations](API.md); establish supported access before implementing. Never circumvent challenges or authentication.
 
 ## Compatibility
-Production reference: Music Assistant 2.10.15 on HAOS. Static inspection confirms the dynamic metadata contract in 2.10.15 and template-pinned 2.11 nightly. Develop against the template pin and preserve adapter compatibility where practical; stable release and installation compatibility are pending (#1). See [compatibility findings](COMPATIBILITY.md). Test Denon HEOS and Google Cast, including metadata propagation to HA (#8).
+Production reference: Music Assistant 2.10.15 on HAOS. User verified RO1 native metadata in MA and all six direct streams expose metadata. Static provider interface investigation completed in #1; development uses the official template pin, preserving compatibility where practical. Actual provider installation, stable version verification, codec/transport checks, HEOS/Cast testing and separate HA title/artist propagation remain #6–#8. See [compatibility findings](COMPATIBILITY.md).
 
-## Decisions and open questions
-- GitHub Issues are the canonical backlog.
-- Prefer native provider interfaces over separate HA integration.
-- Prefix station display names with RO to disambiguate from other broadcasters; preserve upstream IDs.
-- Use in-memory caching only; no extra persistent store.
-- Europe/Amsterdam is a hypothesis, not a confirmed API contract.
-- Latest matching start is an initial overlap heuristic, not validated behavior; avoid resurrecting interrupted tracks without evidence.
-- Approved automated API access and distribution rights remain open (#2, #9).
-- No challenge solving, clearance cookies or fingerprint impersonation.
+## Release gates
+Validate all six stations in the provider, native metadata behavior, supported installation procedure, live channel access expectations, artwork use and distribution permissions (#5–#9). No claims of independent live stream validation beyond user-reported tests.
 
-See [API notes](API.md), [roadmap](ROADMAP.md) and [issues](https://github.com/aritmeester/music-assistant-reformatorische-omroep/issues).
+See [roadmap](ROADMAP.md) and [issues](https://github.com/aritmeester/music-assistant-reformatorische-omroep/issues).
