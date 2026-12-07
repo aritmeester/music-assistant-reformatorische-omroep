@@ -23,7 +23,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-      - run: uv sync
+      - run: uv sync --locked
       - run: uv run ruff check --no-fix .
       - run: uv run ruff format --check .
       - run: uv run mypy
@@ -39,12 +39,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-      - run: uv sync
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dependency-lock
-          path: uv.lock
-          if-no-files-found: error
+      - run: uv sync --locked
       - run: uv run pytest
 
   # the checks every release gets in the catalog: the manifest, the requirements against a
